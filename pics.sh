@@ -1,0 +1,1 @@
+D="$(cd "$(dirname "$0")" && pwd -W)"; E=$(bash "$D/chk.sh"); [ -n "$E" ] && { echo "$E"; exit 1; }; cd "$D/game"; timeout 75 ../engine/Godot_v4.8-stable_win64_console.exe --path . -- "test=$D/logs/$1.json" 2>&1 | grep -vE "^\s+at: |^\s*$|Unreferenced|RID alloc|Pages in use|leaked|ObjectDB|Godot Eng|Vulkan" | awk '!s[$0]++' | cut -c1-220 | head -${2:-40}

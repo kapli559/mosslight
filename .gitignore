@@ -1,0 +1,10 @@
+# rebuilt or downloaded by the scripts
+game/.godot/
+engine/
+assets_src/
+dist/
+__pycache__/
+# test pictures and logs from my PC
+logs/*
+!logs/.gitkeep
+game/logs_k.png*
